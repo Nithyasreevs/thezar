@@ -12,10 +12,30 @@ import {
   Utensils,
   Star,
   CookingPot,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import "./App.css";
 import competitionTeam from "./assets/competition-team.jpg";
 import competitionJudging from "./assets/competition-judging.jpg";
+import galleryImage1 from "./assets/g1.png";
+import galleryImage2 from "./assets/g2.png";
+import galleryImage3 from "./assets/g3.png";
+import galleryImage4 from "./assets/g4.png";
+import galleryImage5 from "./assets/g5.png";
+import foodGalleryPhoto from "./assets/gallery/food-gallery.jpg";
+import cookingMomentsPhoto from "./assets/gallery/cooking-moments.jpg";
+import behindScenesPhoto from "./assets/gallery/behind-the-scenes.jpg";
+import districtHighlightsPhoto from "./assets/gallery/district-highlights.jpg";
+
+const galleryImages = [
+  { src: galleryImage1, alt: "Participants cooking together at a culinary competition", title: "Cooking with passion" },
+  { src: galleryImage2, alt: "Traditional Tamil Nadu feast served on a banana leaf", title: "A feast of Tamil flavours" },
+  { src: galleryImage3, alt: "Home cooks preparing dishes at a competition", title: "Celebrating every cook" },
+  { src: galleryImage4, alt: "Contestants sharing a cooking moment with a chef", title: "Moments on the grand stage" },
+  { src: galleryImage5, alt: "A joyful moment from a cooking competition", title: "Memories made together" },
+];
 
 const categories = [
   {
@@ -151,7 +171,11 @@ const districtFoodPhotos = import.meta.glob("./assets/district-foods/*.jpg", {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showRegisterPrompt, setShowRegisterPrompt] = useState(false);
+  const [activeGalleryImage, setActiveGalleryImage] = useState(0);
   const isRegisterPage = window.location.pathname === "/register";
+  const requestedPage = window.location.pathname.split("/").filter(Boolean)[0] || "home";
+  const validPages = ["home", "about", "competition", "journey", "districts", "gallery", "contact"];
+  const currentPage = validPages.includes(requestedPage) ? requestedPage : "home";
 
   const playWelcome = useCallback(() => {
     if (!("speechSynthesis" in window)) return;
@@ -265,11 +289,11 @@ function App() {
   }
 
   return (
-    <div className="website">
+    <div className={`website page-${currentPage}`}>
 
       {/* NAVBAR */}
       <header className="navbar">
-        <a href="#home" className="logo" onClick={closeMenu}>
+        <a href="/" className="logo" onClick={closeMenu}>
           <span className="logo-icon">
             <ChefHat size={28} />
           </span>
@@ -285,13 +309,14 @@ function App() {
         </button>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#tracks" onClick={closeMenu}>Competition</a>
-          <a href="#journey" onClick={closeMenu}>Journey</a>
-          <a href="#districts" onClick={closeMenu}>Districts</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
-          <a href="#register" className="nav-register" onClick={closeMenu}>
+          <a href="/" onClick={closeMenu}>Home</a>
+          <a href="/about" onClick={closeMenu}>About</a>
+          <a href="/competition" onClick={closeMenu}>Competition</a>
+          <a href="/journey" onClick={closeMenu}>Journey</a>
+          <a href="/districts" onClick={closeMenu}>Districts</a>
+          <a href="/gallery" onClick={closeMenu}>Gallery</a>
+          <a href="/contact" onClick={closeMenu}>Contact</a>
+          <a href="/register" className="nav-register" onClick={closeMenu}>
             Register <ArrowRight size={16} />
           </a>
         </nav>
@@ -602,6 +627,99 @@ function App() {
             <div className="prize-icon">
               <Trophy size={105} strokeWidth={1} />
               <Star size={28} className="prize-star" />
+            </div>
+          </div>
+        </section>
+
+        {/* THEZAR MOMENTS GALLERY */}
+        <section className="gallery-section section" id="gallery">
+          <div className="gallery-heading">
+            <p className="section-tag">THEZAR MOMENTS • தேஸாரின் திருவிழா தருணங்கள்</p>
+            <h2>Every Dish Has a Story,<br /><span>Every Moment Has a Memory!</span></h2>
+            <p>Celebrate the flavours, creativity and traditions of Tamil Nadu through Thezar. Explore the beautiful moments of our cooking competitions, talented participants, traditional recipes and district-level celebrations.</p>
+          </div>
+
+          <div className="gallery-carousel" aria-label="Thezar moments photo gallery">
+            <img
+              key={galleryImages[activeGalleryImage].src}
+              className="gallery-slide-image"
+              src={galleryImages[activeGalleryImage].src}
+              alt={galleryImages[activeGalleryImage].alt}
+            />
+            <div className="gallery-slide-shade" />
+            <div className="gallery-slide-caption">
+              <span>THEZAR • TAMIL NADU</span>
+              <h3>{galleryImages[activeGalleryImage].title}</h3>
+              <p>Taste the tradition. Celebrate the talent. Create memories.</p>
+            </div>
+            <button
+              className="gallery-arrow gallery-arrow-left"
+              type="button"
+              aria-label="Previous gallery photo"
+              onClick={() => setActiveGalleryImage((activeGalleryImage + galleryImages.length - 1) % galleryImages.length)}
+            ><ChevronLeft size={30} /></button>
+            <button
+              className="gallery-arrow gallery-arrow-right"
+              type="button"
+              aria-label="Next gallery photo"
+              onClick={() => setActiveGalleryImage((activeGalleryImage + 1) % galleryImages.length)}
+            ><ChevronRight size={30} /></button>
+            <div className="gallery-dots" aria-label="Choose a gallery photo">
+              {galleryImages.map((photo, index) => (
+                <button
+                  key={photo.src}
+                  className={index === activeGalleryImage ? "gallery-dot active" : "gallery-dot"}
+                  type="button"
+                  aria-label={`Show photo ${index + 1}`}
+                  aria-current={index === activeGalleryImage ? "true" : undefined}
+                  onClick={() => setActiveGalleryImage(index)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="gallery-details" id="gallery-categories">
+            <div className="gallery-details-heading">
+              <p className="section-tag">OUR GALLERY CATEGORIES</p>
+              <h3>Choose a gallery to explore</h3>
+            </div>
+            <div className="gallery-category-grid">
+              <details className="gallery-category-card"><summary><span>🍲</span><h4>Food Gallery <small>உணவுத் திருவிழா</small></h4><ChevronDown size={18} /></summary><img className="gallery-category-image" src={foodGalleryPhoto} alt="Traditional Tamil food served on a banana leaf" /><p>Explore delicious traditional dishes, regional specialities and unique culinary creations from across Tamil Nadu.</p></details>
+              <details className="gallery-category-card"><summary><span>🎥</span><h4>Cooking Moments <small>சமையல் தருணங்கள்</small></h4><ChevronDown size={18} /></summary><img className="gallery-category-image" src={cookingMomentsPhoto} alt="A contestant plating a dish during a cooking competition" /><p>Watch the passion, creativity and cooking skills of participants as they showcase their culinary talents.</p></details>
+              <details className="gallery-category-card"><summary><span>📸</span><h4>Behind the Scenes <small>போட்டியின் பின்னணிக் காட்சிகள்</small></h4><ChevronDown size={18} /></summary><img className="gallery-category-image" src={behindScenesPhoto} alt="Cooks preparing dishes together behind the scenes" /><p>Discover the excitement, preparations, teamwork and unforgettable moments behind every competition.</p></details>
+              <details className="gallery-category-card"><summary><span>🏆</span><h4>District Highlights <small>மாவட்ட விழாக்கள்</small></h4><ChevronDown size={18} /></summary><img className="gallery-category-image" src={districtHighlightsPhoto} alt="Participants celebrating at a district event" /><p>Celebrate district-level competitions, talented participants, special performances and winning moments.</p></details>
+            </div>
+            <div className="gallery-cta">
+              <a className="button button-gold" href="/gallery">Explore Gallery <ArrowRight size={18} /></a>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="faq section" id="faq">
+          <div className="faq-inner">
+            <div className="faq-heading">
+              <p className="section-tag">GOOD TO KNOW • FAQ</p>
+              <h2>Frequently Asked <span>Questions</span></h2>
+              <p>Quick answers about taking part in THEZAR.</p>
+            </div>
+            <div className="faq-list">
+              <details className="faq-item">
+                <summary>Who can register for the competition?<ChevronDown size={19} /></summary>
+                <p>Home cooks and cooking enthusiasts from across Tamil Nadu can register through their district.</p>
+              </details>
+              <details className="faq-item">
+                <summary>How do I choose my district?<ChevronDown size={19} /></summary>
+                <p>Open the registration page and select your district using its Register Now button.</p>
+              </details>
+              <details className="faq-item">
+                <summary>Can I present a traditional or original recipe?<ChevronDown size={19} /></summary>
+                <p>Yes. You can showcase a traditional family recipe or an original dish that reflects your cooking.</p>
+              </details>
+              <details className="faq-item">
+                <summary>When will competition details be announced?<ChevronDown size={19} /></summary>
+                <p>Updates about the competition stages and schedule will be shared by the THEZAR team.</p>
+              </details>
             </div>
           </div>
         </section>

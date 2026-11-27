@@ -41,6 +41,358 @@ button {
   overflow: hidden;
 }
 
+/* Each navbar route focuses the matching section while keeping the shared header. */
+.website.page-about main > section:not(#about),
+.website.page-competition main > section:not(#tracks),
+.website.page-journey main > section:not(#journey),
+.website.page-districts main > section:not(#districts),
+.website.page-contact main > section {
+  display: none;
+}
+
+.website.page-competition main > section:not(#tracks):not(.prize):not(#gallery):not(#faq),
+.website.page-journey main > section:not(#journey):not(.prize):not(#gallery):not(#faq),
+.website.page-districts main > section:not(#districts):not(.prize):not(#gallery):not(#faq) {
+  display: none;
+}
+
+.website.page-gallery main > section:not(#gallery) {
+  display: none;
+}
+
+.website.page-gallery #gallery .gallery-carousel,
+.website.page-gallery #gallery .gallery-cta {
+  display: none;
+}
+
+.website.page-home #gallery .gallery-details-heading,
+.website.page-home #gallery .gallery-category-grid {
+  display: none;
+}
+
+.website.page-home #gallery .gallery-details {
+  margin-top: 24px;
+}
+
+.website:not(.page-home):not(.page-contact) .footer {
+  display: none;
+}
+
+.faq {
+  background: var(--cream);
+}
+
+.faq-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.faq-heading h2 {
+  max-width: 400px;
+  margin-bottom: 16px;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.faq-heading h2 span {
+  color: var(--gold);
+}
+
+.faq-heading > p:last-child {
+  color: #687080;
+  line-height: 1.8;
+}
+
+.faq-list {
+  border-top: 1px solid #d9d7d1;
+}
+
+.faq-item {
+  border-bottom: 1px solid #d9d7d1;
+}
+
+.faq-item summary {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary svg {
+  flex: 0 0 auto;
+  color: #b17b25;
+  transition: transform 180ms ease;
+}
+
+.faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.faq-item > p {
+  max-width: 620px;
+  padding: 0 36px 22px 0;
+  color: #687080;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.gallery-section {
+  background: #f4f1e9;
+  padding-top: 92px;
+  padding-bottom: 100px;
+}
+
+.gallery-heading {
+  max-width: 1120px;
+  margin: 0 auto 38px;
+}
+
+.gallery-heading h2 {
+  max-width: 850px;
+  margin-bottom: 18px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.12;
+}
+
+.gallery-heading h2 span {
+  color: #c58b2d;
+}
+
+.gallery-heading > p:last-child {
+  max-width: 840px;
+  color: #687080;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.gallery-carousel {
+  position: relative;
+  width: min(100%, 1440px);
+  height: clamp(340px, 52vw, 620px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #111927;
+  color: white;
+  isolation: isolate;
+}
+
+.gallery-slide-image,
+.gallery-slide-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-slide-image {
+  object-fit: cover;
+  object-position: center 46%;
+  animation: gallery-image-in 420ms ease both;
+}
+
+.gallery-slide-shade {
+  background: linear-gradient(90deg, rgba(7, 13, 22, .74), rgba(7, 13, 22, .12) 78%), linear-gradient(0deg, rgba(7, 13, 22, .48), transparent 42%);
+  z-index: 1;
+}
+
+.gallery-slide-caption {
+  position: absolute;
+  z-index: 2;
+  left: clamp(32px, 10vw, 150px);
+  right: 100px;
+  bottom: clamp(64px, 9vw, 110px);
+  max-width: 760px;
+}
+
+.gallery-slide-caption > span {
+  display: block;
+  margin-bottom: 14px;
+  color: #f0b64f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.gallery-slide-caption h3 {
+  margin-bottom: 8px;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.12;
+}
+
+.gallery-slide-caption p {
+  color: rgba(255, 255, 255, .9);
+  font-size: clamp(14px, 1.7vw, 19px);
+}
+
+.gallery-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: rgba(10, 17, 28, .28);
+  color: white;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.gallery-arrow:hover {
+  border-color: var(--gold);
+  background: rgba(10, 17, 28, .75);
+}
+
+.gallery-arrow-left { left: 22px; }
+.gallery-arrow-right { right: 22px; }
+
+.gallery-dots {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 24px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gallery-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.gallery-dot.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.25);
+}
+
+.gallery-details {
+  max-width: 1120px;
+  margin: 72px auto 0;
+  scroll-margin-top: 100px;
+}
+
+.gallery-details-heading {
+  margin-bottom: 26px;
+}
+
+.gallery-details-heading h3 {
+  font-size: clamp(25px, 3vw, 34px);
+  color: var(--navy);
+}
+
+.gallery-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gallery-category-card {
+  min-height: 120px;
+  padding: 0 22px;
+  border: 1px solid #e1ddd3;
+  background: rgba(255, 255, 255, .68);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.gallery-category-card:hover {
+  transform: translateY(-5px);
+  border-color: #d5aa5e;
+  box-shadow: 0 14px 30px rgba(34, 38, 46, .09);
+}
+
+.gallery-category-card summary {
+  min-height: 120px;
+  display: grid;
+  grid-template-columns: 34px 1fr 20px;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gallery-category-card summary::-webkit-details-marker { display: none; }
+
+.gallery-category-card summary > span {
+  display: inline-block;
+  font-size: 27px;
+}
+
+.gallery-category-card summary h4 {
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.gallery-category-card summary h4 small {
+  display: block;
+  margin-top: 5px;
+  color: #a87522;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gallery-category-card summary > svg {
+  color: #a87522;
+  transition: transform 180ms ease;
+}
+
+.gallery-category-card[open] summary > svg { transform: rotate(180deg); }
+
+.gallery-category-image {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 14px;
+  animation: gallery-image-in 260ms ease both;
+}
+
+.gallery-category-card p {
+  padding: 0 0 22px;
+  color: #687080;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.gallery-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+@keyframes gallery-image-in {
+  from { opacity: .45; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 h1, h2, h3 {
   font-family: 'Playfair Display', 'Noto Sans Tamil', serif;
 }
@@ -1019,10 +1371,21 @@ h2 span {
 .registration-form-card .district-register-card.is-featured h4::after { content: "FEATURED"; margin-left: auto; color: #a42323; font-family: 'DM Sans', sans-serif; font-size: 8px; letter-spacing: .8px; }
 
 @media (max-width: 1050px) {
+  .gallery-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .registration-form-card .district-register-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
+  .faq-inner { grid-template-columns: 1fr; gap: 30px; }
+  .gallery-section { padding: 65px 6%; }
+  .gallery-carousel { height: 430px; }
+  .gallery-slide-caption { left: 28px; right: 72px; bottom: 74px; }
+  .gallery-arrow { width: 42px; height: 42px; }
+  .gallery-arrow-left { left: 12px; }
+  .gallery-arrow-right { right: 12px; }
+  .gallery-details { margin-top: 48px; }
+  .gallery-cta { align-items: flex-start; flex-direction: column; }
+
   .registration-page { padding: 20px 14px 40px; }
   .registration-form-card { margin-top: 18px; padding: 24px 16px; border-radius: 14px; }
   .registration-logo { margin-bottom: 20px; }
@@ -1344,6 +1707,11 @@ h2 span {
 /* SMALL MOBILE */
 
 @media (max-width: 480px) {
+  .gallery-category-grid { grid-template-columns: 1fr; }
+  .gallery-carousel { height: 360px; }
+  .gallery-slide-caption { left: 24px; right: 58px; }
+  .gallery-slide-caption h3 { font-size: 30px; }
+
   .district-register-grid {
     gap: 8px;
   }
