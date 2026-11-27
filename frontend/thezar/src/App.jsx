@@ -172,8 +172,9 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showRegisterPrompt, setShowRegisterPrompt] = useState(false);
   const [activeGalleryImage, setActiveGalleryImage] = useState(0);
-  const isRegisterPage = window.location.pathname === "/register";
-  const requestedPage = window.location.pathname.split("/").filter(Boolean)[0] || "home";
+  const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isRegisterPage = normalizedPath === "/register";
+  const requestedPage = normalizedPath.split("/").filter(Boolean)[0] || "home";
   const validPages = ["home", "about", "competition", "journey", "districts", "gallery", "contact"];
   const currentPage = validPages.includes(requestedPage) ? requestedPage : "home";
 
